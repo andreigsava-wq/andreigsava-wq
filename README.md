@@ -1,45 +1,45 @@
 I'm Andrei. I work as an estimator, and I build small tools when I need them on the job.
 
-![vanilla JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=111)
-![no build step](https://img.shields.io/badge/build-none-6e7681?style=flat-square)
-![GitHub Pages](https://img.shields.io/badge/hosted-GitHub%20Pages-222?style=flat-square&logo=github)
-![node:assert tests](https://img.shields.io/badge/tests-node%3Aassert-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+[![Drywall Estimator tests](https://github.com/andreigsava-wq/drywall-estimator/actions/workflows/ci.yml/badge.svg)](https://github.com/andreigsava-wq/drywall-estimator/actions/workflows/ci.yml)
+[![Building Planner tests](https://github.com/andreigsava-wq/home-design-planner/actions/workflows/test.yml/badge.svg)](https://github.com/andreigsava-wq/home-design-planner/actions/workflows/test.yml)
+[![City Planner tests](https://github.com/andreigsava-wq/city-planner/actions/workflows/test.yml/badge.svg)](https://github.com/andreigsava-wq/city-planner/actions/workflows/test.yml)
+[![Infrastructure Estimator tests](https://github.com/andreigsava-wq/infrastructure-estimator/actions/workflows/ci.yml/badge.svg)](https://github.com/andreigsava-wq/infrastructure-estimator/actions/workflows/ci.yml)
 
 ## Suite
 
-Four apps, each a static page on GitHub Pages. Open a link and it runs. Three of them pass a JSON file you download and load in the next app. Rates and densities in the apps are labeled example assumptions.
+Four static apps on GitHub Pages. Two files leave the building planner: a floor plan for material quantities, and a building type for the site. The site summary is what the street estimate reads. Rates in the apps are example numbers you edit.
+
+![See-through architectural cutaway showing framing, drywall and building systems](assets/xray-architecture-hero.jpg)
 
 | Preview | App |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/andreigsava-wq/home-design-planner/main/screenshot.png" width="360" alt="Home Design Planner: a six-room plan on a snap grid, with floor area, wall length, and an example cost."> | **[Home Design Planner](https://andreigsava-wq.github.io/home-design-planner/)** · [repo](https://github.com/andreigsava-wq/home-design-planner)<br>Sketch rooms, doors, and windows on a snap grid, with live floor area, wall length, and a rough example cost. |
-| <img src="https://raw.githubusercontent.com/andreigsava-wq/city-planner/main/screenshot.png" width="360" alt="City Planner: a colored parcel grid with dwelling units, jobs, park space, and a walkability score."> | **[City Planner](https://andreigsava-wq.github.io/city-planner/)** · [repo](https://github.com/andreigsava-wq/city-planner)<br>Paint zones, streets, and parks, and read dwelling units, jobs, park space per resident, and a simple walkability score. |
-| <img src="https://raw.githubusercontent.com/andreigsava-wq/infrastructure-estimator/main/screenshot.png" width="360" alt="Infrastructure Estimator: site quantities and line items beside cost per dwelling unit, per acre, and per foot of street."> | **[Infrastructure Estimator](https://andreigsava-wq.github.io/infrastructure-estimator/)** · [repo](https://github.com/andreigsava-wq/infrastructure-estimator)<br>Price streets, water, sewer, storm, sidewalks, and lights, with contingency, soft costs, escalation, and phased cash flow. |
-| <img src="https://raw.githubusercontent.com/andreigsava-wq/drywall-estimator/main/screenshot.png" width="360" alt="Drywall Estimator: two rooms on the left and a sheet, mud, tape, and screw takeoff on the right."> | **[Drywall Estimator](https://andreigsava-wq.github.io/drywall-estimator/)** · [repo](https://github.com/andreigsava-wq/drywall-estimator)<br>Enter room sizes on a phone, or measure a plan in the browser, and get sheets, mud, tape, and screws. |
+| <img src="https://raw.githubusercontent.com/andreigsava-wq/home-design-planner/main/screenshot.png" width="360" alt="Building Planner: a footprint on a grid with floor area and wall length."> | **[Building Planner](https://andreigsava-wq.github.io/home-design-planner/)** · [repo](https://github.com/andreigsava-wq/home-design-planner)<br>Footprint, floors, and floor area for one building type. |
+| <img src="https://raw.githubusercontent.com/andreigsava-wq/city-planner/main/screenshot.png" width="360" alt="City Planner: a parcel grid with dwelling units, jobs, and park space."> | **[City Planner](https://andreigsava-wq.github.io/city-planner/)** · [repo](https://github.com/andreigsava-wq/city-planner)<br>Place that building type on a site: units, jobs, park space, and a simple walkability score. |
+| <img src="https://raw.githubusercontent.com/andreigsava-wq/infrastructure-estimator/main/screenshot.png" width="360" alt="Infrastructure Estimator: street quantities and cost per dwelling unit, acre, and foot of street."> | **[Infrastructure Estimator](https://andreigsava-wq.github.io/infrastructure-estimator/)** · [repo](https://github.com/andreigsava-wq/infrastructure-estimator)<br>Price the streets and utilities from the site summary, with contingency, escalation, and phased cash flow. |
+| <img src="https://raw.githubusercontent.com/andreigsava-wq/drywall-estimator/main/screenshot.png" width="360" alt="Drywall Estimator: room sizes and a sheet, mud, tape, and screw takeoff."> | **[Drywall Estimator](https://andreigsava-wq.github.io/drywall-estimator/)** · [repo](https://github.com/andreigsava-wq/drywall-estimator)<br>Sheets, mud, tape, and screws from room sizes, a plan, or an imported floor plan. |
 
 ### How the files move
 
-You download a JSON file and open it in the next app. Nothing is uploaded. The contract is [`SCHEMA.md`](https://github.com/andreigsava-wq/city-planner/blob/main/SCHEMA.md), copied in the three repos that share it. A reader refuses a different `schema` name, and a `version` newer than the one it implements. Both formats are version 1.
+Nothing is uploaded. Each file has a `schema` name and a `version`. A reader refuses a different name, and a version newer than the one it knows. The field lists are in `SCHEMA.md` in each repo.
 
 ```
+home-design-planner  --floor-plan.json-->  drywall-estimator
 home-design-planner  --urban-dev/building-type-->  city-planner  --urban-dev/site-summary-->  infrastructure-estimator
 ```
 
-Home Design Planner writes one building type: footprint, floors, dwelling units, and an example building cost. City Planner reads it and turns the footprint, with that app's lot-coverage assumption, into the Building land use. It then writes a site summary: acres, street length, intersections, dwelling units, population, and jobs.
+The building planner's Export JSON is the floor plan (room outlines and openings). Drywall Estimator imports it: exterior walls are one side of board, interior walls two. A tagged `urban-dev/floor-plan` file is accepted as well, and can carry a ceiling height.
 
-Infrastructure Estimator reads that summary. Street length becomes the street, water, sewer, and storm lengths. Intersections, dwelling units, and acres fill their fields. Cost per dwelling unit and per acre come from the estimate that follows. Building types on the summary are listed beside the infrastructure cost so the two example figures can be compared.
-
-Drywall Estimator is the takeoff for a room or a plan on the device. Rooms and measurements stay in the browser (`localStorage`, and IndexedDB for the plan file). Its export is a project JSON file or a CSV of the totals.
+The building type is footprint, floors, units, and an example cost. City Planner turns the footprint into the Building land use and writes a site summary: acres, street length, intersections, dwelling units, and jobs. It can also save two plans and export the difference. Infrastructure Estimator copies street length into the street, water, sewer, and storm lengths.
 
 ## How I build
 
-The pages are HTML, CSS, and JavaScript modules. There is no bundler, and nothing to install before a page runs. Each app repo has a `.nojekyll` file so GitHub Pages serves the files as they are committed. From a clone, `python3 -m http.server` is enough.
+HTML, CSS, and JavaScript modules. No build step, and nothing to install before a page runs. GitHub Pages serves the files as committed (each app repo has `.nojekyll`).
 
-The calculations are plain modules: `calc.js` and `takeoff-calc.js` (drywall), `plan.js` (home design), `city.js` (city), and `cost.js` (infrastructure). The page scripts draw and store. The modules are checked with `node:assert`:
+The math is in plain modules: `plan.js`, `city.js`, `cost.js`, `calc.js`, `takeoff-calc.js`, and `interchange.js`. Page scripts draw and store. Checks use `node:assert`:
 
 ```
 # drywall-estimator
-node test-calc.mjs
-node test-takeoff.mjs
+npm test
 
 # home-design-planner
 node test-plan.mjs
@@ -51,8 +51,8 @@ node test-city.mjs
 node test-cost.mjs
 ```
 
-`home-design-planner`, `city-planner`, and `infrastructure-estimator` also expose that as `npm test`. Those `package.json` files list no dependencies.
+`npm test` in the other three repos runs the same file. None of those `package.json` files lists a dependency.
 
-A page loads only files from its own repo. Source Sans 3 and Source Serif 4 ship in `fonts/` under the SIL Open Font License. The drywall plan view vendors pdf.js 4.10.38 in `vendor/pdfjs/` (Apache-2.0). City Planner's 3D view is WebGL in `view3d.js`.
+A page loads only files from its own repo. Fonts ship in `fonts/`. The drywall plan view vendors pdf.js 4.10.38 in `vendor/pdfjs/`. City Planner's 3D view is WebGL in `view3d.js`.
 
-The same page is laid out for a phone: a viewport meta tag, CSS breakpoints, and pointer input on the drawing surfaces, including pinch to zoom. Saves stay in the browser. There is no account and no analytics script.
+The pages use a viewport meta tag, CSS breakpoints, and pointer input, including pinch to zoom. Saves stay in the browser. There is no account and no analytics script.
