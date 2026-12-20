@@ -2,7 +2,7 @@ One plan, four tools: building → city → infrastructure, with drywall takeoff
 
 ![One plan moving from the building planner to the city planner, the infrastructure estimator, and a drywall takeoff](assets/suite-walkthrough.gif)
 
-I'm Andrei. I work as an estimator, and I build small tools when I need them on the job.
+I work as an estimator, and I build small tools when I need them on the job.
 
 [![Drywall Estimator tests](https://github.com/andreigsava-wq/drywall-estimator/actions/workflows/ci.yml/badge.svg)](https://github.com/andreigsava-wq/drywall-estimator/actions/workflows/ci.yml)
 [![Building Planner tests](https://github.com/andreigsava-wq/home-design-planner/actions/workflows/test.yml/badge.svg)](https://github.com/andreigsava-wq/home-design-planner/actions/workflows/test.yml)
